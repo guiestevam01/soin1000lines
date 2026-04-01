@@ -1,0 +1,30 @@
+Sistema operacional é um programa que controla a CPU para fornecer uma camada de abstracao aos aplicativos.
+Para o projeto, utilizarei o RISC-V como cpu alvo. Vai ser um sistema operacional para RISC-V de 32 bits.
+
+Toda cpu realiza aquilo que seus conjuntos de instrucoes no processo de fabricacao determinou. Esses conjuntos se chama ISA (Instruction Set Archictecture)
+
+Arquiteturas do tipo RISC possui um conjunto de instrucoes menores que arquitetura CISC.
+Lingaugem assembly é  em sua maioria a representacao direta do codigo maquina.
+
+addi a0, a1, 123
+Cada  linha de codigo assembly representa uma unica instrucao.
+addi = opcode (nome da instrucao)
+a0,a1,123 = operandos, argumentos
+addi adiciona o valor  123 ao valor no registrador a1 e armazena o resultado no registrador a0
+
+registradores são variaveis temporarias da cpu, são muito mais rapidas que a memoria.
+A cpu le dados da memoria para os registradores, realiza operacoes nesses registradores e grava os resultados de volta no registrador/memoria.
+
+Existem obviamente um conjunto limitado de registradores, no geral tem uma convensao de chamada.
+os registradores x11 e x10 são registradores de argumento.
+
+A(1,2)
+supondo a funcao a, os registradores a0 pode se referir ao primeiro argumento e o registrador a1 ao segundo argumento.
+a0 e a1 podem gravar o valor de retorno
+
+ add a0, a0, a1  # a0 = a0 + a1
+
+Maior parte dos dados é armazenado na memoria.
+programs leem/escrevem dados da/para a memoria usando instrucoes lw(carregar palavra) e sw (armazenar palavra).
+
+lw a0, (a1) -> pegue o valor que esta no endereco guardado em a1 e coloque esse valor em a0
